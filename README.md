@@ -40,6 +40,8 @@ ui-sdk docs' own demo styles. A new theme is a folder in `themes/` with a `token
 token names as `public/v1/ui-sdk/tokens.css`) and an optional `overrides.css`. The gallery's
 theme switch loads the files from `public/v1/<theme>`.
 
+Shared interaction requirements, including mobile input focus, live in [DESIGN.md](DESIGN.md).
+
 ### Custom components
 
 Components ui-sdk doesn't ship live in `public/v1/custom/<name>/`, one folder each (Svelte

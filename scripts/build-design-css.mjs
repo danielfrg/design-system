@@ -66,7 +66,12 @@ function classify(selector) {
   // Layout slots stay in components.css, in source order: some share specificity
   // with component rules (a card variant, say) and only the order decides.
   if (values.length && values.every(([, , value]) => layoutSlots.has(value))) return "component";
-  if (/(?<!:not\()\[data-slot\](?!=)|\[data-mirror\]|^:focus-visible/.test(selector))
+  // Editable-field resets include the iOS touch-screen font-size floor, not demo scaffolding.
+  if (
+    /(?<!:not\()\[data-slot\](?!=)|\[data-mirror\]|\[contenteditable\]|^:focus-visible/.test(
+      selector,
+    )
+  )
     return "component";
   return "demo";
 }

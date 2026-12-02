@@ -174,26 +174,6 @@
       padding-inline-start: 32px;
     }
   }
-  @media (pointer: coarse) {
-    :is(
-      input:not(
-        [type="checkbox"],
-        [type="radio"],
-        [type="range"],
-        [type="file"],
-        [type="color"],
-        [type="hidden"],
-        [type="button"],
-        [type="submit"],
-        [type="reset"]
-      ),
-      textarea,
-      select,
-      [contenteditable]:not([contenteditable="false"])
-    ) {
-      font-size: max(16px, 1em) !important;
-    }
-  }
   :scope[data-example$="/animation"]
     :is(
       [data-slot="menu-content"],

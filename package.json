@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/demo-index.mjs && node scripts/build-design-css.mjs && vite build",
+    "test": "node scripts/build-design-css.mjs && node --test scripts/*.test.mjs",
     "preview": "vite preview",
     "sync": "node scripts/sync.mjs",
     "fmt": "oxfmt",

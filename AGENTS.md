@@ -2,6 +2,8 @@
 
 Shared design system.
 
+Read `DESIGN.md` before changing shared styles or interactions.
+
 - Many apps share the design based on this design system.
 - The files in `public/` are design to be copy pasted into other apps.
 - To keep apps in sync run `pnpm sync` (see Syncing apps below), don't copy files by hand.
