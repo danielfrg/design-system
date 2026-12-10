@@ -38,7 +38,7 @@ custom = ["theme-toggle"]
 
 [apps.golinks]
 path = "../golinks"
-dest = "frontend/src/design-system"
+dest = "resources/js/design-system"
 theme = "cadence"
 custom = ["table", "theme-toggle"]
 
