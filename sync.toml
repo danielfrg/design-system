@@ -8,7 +8,7 @@
 
 [apps.bookmarks]
 path = "../bookmarks"
-dest = "frontend/src/design-system"
+dest = "resources/js/design-system"
 theme = "cadence"
 custom = ["table", "theme-toggle"]
 
@@ -68,7 +68,7 @@ custom = ["status-badge", "theme-toggle"]
 
 [apps.budget]
 path = "../budget"
-dest = "frontend/src/design-system"
+dest = "resources/js/design-system"
 theme = "cadence"
 custom = []
 
