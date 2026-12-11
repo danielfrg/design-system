@@ -62,7 +62,7 @@ custom = ["theme-toggle"]
 
 [apps.things]
 path = "../things"
-dest = "frontend/src/design-system"
+dest = "resources/js/design-system"
 theme = "cadence"
 custom = ["status-badge", "theme-toggle"]
 
