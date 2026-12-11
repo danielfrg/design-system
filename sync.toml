@@ -20,7 +20,7 @@ custom = ["theme-toggle"]
 
 [apps.ciview]
 path = "../ciview"
-dest = "frontend/src/design-system"
+dest = "resources/js/design-system"
 theme = "cadence"
 custom = ["status-badge", "theme-toggle"]
 
@@ -44,19 +44,19 @@ custom = ["table", "theme-toggle"]
 
 [apps.homeboard]
 path = "../homeboard"
-dest = "frontend/src/admin/design-system"
+dest = "resources/js/design-system"
 theme = "cadence"
 custom = ["status-badge", "table", "theme-toggle"]
 
 [apps.homelab-console]
 path = "../homelab-console"
-dest = "frontend/src/design-system"
+dest = "resources/js/design-system"
 theme = "cadence"
 custom = ["table", "theme-toggle", "status-badge"]
 
 [apps.notebook]
 path = "../notebook"
-dest = "frontend/src/design-system"
+dest = "resources/js/design-system"
 theme = "cadence"
 custom = ["theme-toggle"]
 
@@ -74,12 +74,12 @@ custom = []
 
 [apps.sofigram]
 path = "../sofigram"
-dest = "frontend/src/design-system"
+dest = "resources/js/design-system"
 theme = "cadence"
 custom = []
 
 [apps.songbook]
 path = "../songbook"
-dest = "frontend/src/design-system"
+dest = "resources/js/design-system"
 theme = "cadence"
 custom = ["theme-toggle"]
