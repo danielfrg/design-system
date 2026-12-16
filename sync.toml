@@ -83,3 +83,15 @@ path = "../songbook"
 dest = "resources/js/design-system"
 theme = "cadence"
 custom = ["theme-toggle"]
+
+[apps.os]
+path = "../os"
+dest = "resources/js/design-system"
+theme = "cadence"
+custom = ["table", "theme-toggle"]
+
+[apps.os-bookmarks-extension]
+path = "../os/extensions/bookmarks"
+dest = "src/design-system"
+theme = "cadence"
+custom = ["theme-toggle"]
