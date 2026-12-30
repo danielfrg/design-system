@@ -23,7 +23,7 @@
   >
     <Field name="workspace">
       <FieldLabel>Name</FieldLabel>
-      <Input bind:value={name} style="width: 100%" />
+      <Input bind:value={name} />
     </Field>
     {#snippet footer()}
       <Button onclick={() => (active = null)}>Cancel</Button>
@@ -40,11 +40,11 @@
     <div data-slot="stack" style="align-items: stretch">
       <Field name="service-name">
         <FieldLabel>Service</FieldLabel>
-        <Input defaultValue="grafana" style="width: 100%" />
+        <Input defaultValue="grafana" />
       </Field>
       <Field name="service-url">
         <FieldLabel>URL</FieldLabel>
-        <Input defaultValue="https://grafana.example.com" style="width: 100%" />
+        <Input defaultValue="https://grafana.example.com" />
       </Field>
     </div>
     {#snippet footer()}

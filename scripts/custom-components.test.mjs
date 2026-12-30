@@ -94,3 +94,24 @@ test("custom component stylesheets only reference tokens defined locally or in e
     });
   }
 });
+
+test("modal body reserves space for focus halos so inputs are not clipped by overflow-y: auto", () => {
+  const css = readFileSync(new URL("../public/v1/custom/modal/modal.css", import.meta.url), "utf8");
+  let bodyPadding = null;
+  let bodyMargin = null;
+  postcss.parse(css).walkRules((rule) => {
+    if (rule.selector === ".ds-modal-body") {
+      rule.walkDecls("padding", (d) => (bodyPadding = d.value));
+      rule.walkDecls("margin", (d) => (bodyMargin = d.value));
+    }
+  });
+  assert.ok(bodyPadding && bodyPadding !== "0", "expected non-zero padding on .ds-modal-body");
+  assert.ok(bodyMargin && bodyMargin.startsWith("-"), "expected negative margin on .ds-modal-body");
+});
+
+test("kbd renders crisp SVG icons for modifier and action symbols instead of tiny fallback glyphs", () => {
+  const src = readFileSync(new URL("../public/v1/custom/kbd/Kbd.svelte", import.meta.url), "utf8");
+  for (const icon of ["Command", "ArrowBigUp", "CornerDownLeft", "Delete"]) {
+    assert.ok(src.includes(icon), `Kbd.svelte should use @lucide/svelte ${icon} icon`);
+  }
+});

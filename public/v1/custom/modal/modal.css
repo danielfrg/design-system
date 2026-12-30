@@ -19,9 +19,22 @@
   padding-inline-end: var(--size-sm);
 }
 
+/* Negative margin + matching padding keep 3px focus halos and shadows unclipped inside the scroller. */
 .ds-modal-body {
   min-height: 0;
+  margin: -5px;
+  padding: 5px;
   overflow-y: auto;
+}
+
+.ds-modal-body
+  :where(
+    [data-slot="field"],
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="select-trigger"]
+  ) {
+  width: 100%;
 }
 
 .ds-modal-footer {

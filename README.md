@@ -71,8 +71,9 @@ The gallery's "Custom components" section has the demos.
 ### Syncing apps
 
 `sync.toml` lists the apps that use this design system, with the theme and custom components each one
-takes. `pnpm sync` copies them into the app's `dest` folder (`theme/` and `custom/<name>/`, wholly
-owned by the sync), and `pnpm sync --check` exits 1 if an app has drifted.
+takes (use `custom = "*"` to sync every component in `public/v1/custom`). `pnpm sync` copies them
+into the app's `dest` folder (`theme/` and `custom/<name>/`, wholly owned by the sync), and
+`pnpm sync --check` exits 1 if an app has drifted.
 
 ```toml
 [apps.golinks]

@@ -12,7 +12,7 @@ Read `DESIGN.md` before changing shared styles or interactions.
 
 - `sync.toml` lists each app that uses these files: its repo `path` (relative to this repo), the
   `dest` folder inside it, the `theme` (a folder in `public/v1`) and the `custom` components (folders
-  in `public/v1/custom`) it uses.
+  in `public/v1/custom`, or `"*"` to sync all of them) it uses.
 - `pnpm sync` copies them: the theme to `<dest>/theme/{tokens,components}.css` and each component to
   `<dest>/custom/<name>/`. `pnpm sync <app>` limits it to one app.
 - `pnpm sync --check` changes nothing and exits 1 if an app has drifted (a file differs, is missing, or
