@@ -38,7 +38,7 @@
   --link: light-dark(#1d56c4, #7db5f5);
 
   /* Elevation */
-  --shadow-drop: light-dark(0 1px 2px rgb(17 22 34 / 0.05), 0 1px 2px rgb(0 0 0 / 0.35));
+  --shadow-drop: 0 1px 2px light-dark(rgb(17 22 34 / 0.05), rgb(0 0 0 / 0.35));
   --shadow-drop-pressed: 0 0 0 rgb(17 22 34 / 0);
   --shadow-1: 0 0 0 1px var(--line-faint), var(--shadow-drop);
   --shadow-float: 0 10px 28px light-dark(rgb(17 22 34 / 0.12), rgb(0 0 0 / 0.62));

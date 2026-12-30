@@ -7394,6 +7394,7 @@ ul > li [data-slot="tooltip-trigger"] {
 
 /* Controls stay steady when pressed instead of shrinking and shifting their labels. */
 :is(
+    :where(button):not([data-slot]):where(:not([data-slot="input-group"] > *)),
     [data-slot="button"],
     [data-slot$="-trigger"],
     [data-slot$="-close"],
@@ -7406,8 +7407,12 @@ ul > li [data-slot="tooltip-trigger"] {
     [data-slot="carousel-next"],
     [data-slot="carousel-previous"],
     [data-slot="carousel-play-toggle"],
+    [data-slot="color-picker-eye-dropper"],
     [data-slot="date-picker-clear"],
-    [data-slot="date-picker-preset"]
+    [data-slot="date-picker-preset"],
+    [data-slot="image-cropper-flip"],
+    [data-slot="image-cropper-rotate"],
+    [data-slot="scroll-area-scroll-to-end"]
   ):active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
   scale: none;
 }

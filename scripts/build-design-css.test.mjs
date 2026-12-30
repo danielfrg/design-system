@@ -122,11 +122,54 @@ test("os overrides disable press-shrink safely, compact toasts, and style select
 
   assert.ok(activeScaleRule, "expected :active scale: none override in os/components.css");
   assert.equal(activeScaleRule.important, false);
-  assert.ok(activeScaleRule.selector.includes('[data-slot="button"]'));
-  assert.ok(activeScaleRule.selector.includes('[data-slot$="-trigger"]'));
-  assert.ok(activeScaleRule.selector.includes('[data-slot="toggle"]'));
+  for (const required of [
+    ':where(button):not([data-slot]):where(:not([data-slot="input-group"] > *))',
+    '[data-slot="button"]',
+    '[data-slot$="-trigger"]',
+    '[data-slot="toggle"]',
+    '[data-slot="color-picker-eye-dropper"]',
+    '[data-slot="scroll-area-scroll-to-end"]',
+    '[data-slot="image-cropper-rotate"]',
+    '[data-slot="image-cropper-flip"]',
+  ]) {
+    assert.ok(
+      activeScaleRule.selector.includes(required),
+      `missing ${required} in :active scale: none override`,
+    );
+  }
   assert.ok(!activeScaleRule.selector.includes('[data-slot="toast"]'));
   assert.equal(toastRegionWidth, "312px");
   assert.ok(hasSelection, "expected ::selection override in os/components.css");
   assert.ok(hasCaret, "expected caret-color: var(--accent) override in os/components.css");
 });
+
+function lightDarkArgs(value) {
+  const args = [];
+  let i = 0;
+  while ((i = value.indexOf("light-dark(", i)) >= 0) {
+    const start = i + "light-dark(".length;
+    let depth = 1;
+    let j = start;
+    for (; j < value.length && depth > 0; j++) {
+      if (value[j] === "(") depth++;
+      else if (value[j] === ")") depth--;
+    }
+    args.push(value.slice(start, j - 1));
+    i = j;
+  }
+  return args;
+}
+
+for (const theme of ["ui-sdk", "cadence", "os"]) {
+  test(`${theme} tokens only pass color values inside light-dark()`, () => {
+    const css = readFileSync(new URL(`../public/v1/${theme}/tokens.css`, import.meta.url), "utf8");
+    postcss.parse(css).walkDecls(/^--/, (decl) => {
+      for (const inner of lightDarkArgs(decl.value)) {
+        assert.ok(
+          !/\b\d+(?:\.\d+)?(?:px|rem|em)\b/.test(inner),
+          `${theme} ${decl.prop} passes length unit inside light-dark(): ${decl.value}`,
+        );
+      }
+    });
+  });
+}
