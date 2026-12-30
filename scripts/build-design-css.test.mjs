@@ -12,7 +12,7 @@ function fieldFontFloors(path) {
   return floors;
 }
 
-for (const theme of ["ui-sdk", "cadence"]) {
+for (const theme of ["ui-sdk", "cadence", "os"]) {
   test(`${theme} ships the touch-screen editable-field font-size floor`, () => {
     const floors = fieldFontFloors(`../public/v1/${theme}/components.css`);
     assert.equal(floors.length, 1);
@@ -50,4 +50,83 @@ for (const theme of ["ui-sdk", "cadence"]) {
 
 test("the touch-screen font-size floor is not stranded in gallery-only CSS", () => {
   assert.equal(fieldFontFloors("../src/gallery/demo.css").length, 0);
+});
+
+function rootCustomProps(path) {
+  const css = readFileSync(new URL(path, import.meta.url), "utf8");
+  const props = new Set();
+  postcss.parse(css).walkDecls(/^--/, (decl) => {
+    if (decl.parent.type === "rule" && decl.parent.selector.includes(":root")) {
+      props.add(decl.prop);
+    }
+  });
+  return props;
+}
+
+test("os tokens implement the full base token contract and reduced-motion override", () => {
+  const osProps = rootCustomProps("../public/v1/os/tokens.css");
+  for (const base of ["../public/v1/ui-sdk/tokens.css", "../public/v1/cadence/tokens.css"]) {
+    for (const prop of rootCustomProps(base)) {
+      assert.ok(osProps.has(prop), `os/tokens.css is missing ${prop}`);
+    }
+  }
+  for (const extra of ["--panel", "--accent-soft", "--link", "--radius-window"]) {
+    assert.ok(osProps.has(extra), `os/tokens.css is missing os token ${extra}`);
+  }
+
+  const root = postcss.parse(
+    readFileSync(new URL("../public/v1/os/tokens.css", import.meta.url), "utf8"),
+  );
+  let hasReducedMotion = false;
+  root.walkAtRules("media", (at) => {
+    if (at.params.includes("prefers-reduced-motion: reduce")) {
+      at.walkDecls("--duration", (decl) => {
+        if (decl.value === "0s") hasReducedMotion = true;
+      });
+    }
+  });
+  assert.ok(hasReducedMotion, "os/tokens.css must set --duration: 0s under prefers-reduced-motion");
+});
+
+test("os overrides disable press-shrink safely, compact toasts, and style selection/caret", () => {
+  const css = readFileSync(new URL("../public/v1/os/components.css", import.meta.url), "utf8");
+  const root = postcss.parse(css);
+
+  let activeScaleRule = null;
+  let toastRegionWidth = null;
+  let hasSelection = false;
+  let hasCaret = false;
+
+  root.walkRules((rule) => {
+    if (rule.selector.includes(":active")) {
+      rule.walkDecls("scale", (decl) => {
+        if (decl.value === "none") {
+          activeScaleRule = { selector: rule.selector, important: Boolean(decl.important) };
+        }
+      });
+    }
+    if (rule.selector === '[data-slot="toast-region"]') {
+      rule.walkDecls("width", (decl) => {
+        toastRegionWidth = decl.value;
+      });
+    }
+    if (rule.selector.includes("::selection")) {
+      rule.walkDecls("background", () => {
+        hasSelection = true;
+      });
+    }
+    rule.walkDecls("caret-color", (decl) => {
+      if (decl.value === "var(--accent)") hasCaret = true;
+    });
+  });
+
+  assert.ok(activeScaleRule, "expected :active scale: none override in os/components.css");
+  assert.equal(activeScaleRule.important, false);
+  assert.ok(activeScaleRule.selector.includes('[data-slot="button"]'));
+  assert.ok(activeScaleRule.selector.includes('[data-slot$="-trigger"]'));
+  assert.ok(activeScaleRule.selector.includes('[data-slot="toggle"]'));
+  assert.ok(!activeScaleRule.selector.includes('[data-slot="toast"]'));
+  assert.equal(toastRegionWidth, "312px");
+  assert.ok(hasSelection, "expected ::selection override in os/components.css");
+  assert.ok(hasCaret, "expected caret-color: var(--accent) override in os/components.css");
 });

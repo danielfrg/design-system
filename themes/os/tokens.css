@@ -1,0 +1,92 @@
+/*
+ * Theme: os. Design tokens for ui-sdk components; load before components.css.
+ * Cobalt Slate surfaces in dark mode paired with mineral alabaster in light mode,
+ * a cobalt blue primary for fills, focus and selection, crisp slate borders,
+ * 7px control / 9px surface corners, and a floating-panel surface token (--panel).
+ * Light and dark come from light-dark(): set color-scheme (or data-color-scheme) on <html>.
+ * Hand-written: edit this file, then run scripts/build-design-css.mjs.
+ */
+
+:root,
+[data-color-scheme] {
+  /* Text and surfaces */
+  --ink: light-dark(#111622, #eff3fa);
+  --paper: light-dark(#f2f4f8, #090b0f);
+  --panel: light-dark(#ffffff, #101319);
+  --surface-1: light-dark(#ffffff, #141820);
+  --surface-2: light-dark(#f7f9fc, #171b23);
+  --surface-3: light-dark(#ffffff, #1e2430);
+  --tint: light-dark(#e7edf6, #1f2635);
+  --muted: light-dark(#5a657b, #8691a8);
+  --line: light-dark(#cdd5e3, #2e384d);
+  --line-faint: light-dark(#e2e7f0, #212836);
+  --line-disabled: light-dark(#cdd5e3, #3a455c);
+  --danger: light-dark(#c8321f, #f27c75);
+  --danger-tint: color-mix(in oklab, var(--danger) 11%, var(--surface-2));
+  --backdrop: light-dark(rgb(17 22 34 / 0.3), rgb(3 5 9 / 0.72));
+
+  /* Primary: solid buttons, checked and selected parts, focus */
+  --accent: light-dark(#2563eb, #5b9cf6);
+  --accent-soft: color-mix(in oklab, var(--accent) 14%, transparent);
+  --halo: color-mix(in oklab, var(--accent) 28%, transparent);
+  --fill: light-dark(#2563eb, #3b82f6);
+  --fill-hover: light-dark(#1d4ed8, #5b9cf6);
+  --on-fill: #ffffff;
+  --edge: var(--line);
+  --edge-hover: light-dark(#9eabc2, #455470);
+  --edge-active: var(--accent);
+  --link: light-dark(#1d56c4, #7db5f5);
+
+  /* Elevation */
+  --shadow-drop: light-dark(0 1px 2px rgb(17 22 34 / 0.05), 0 1px 2px rgb(0 0 0 / 0.35));
+  --shadow-drop-pressed: 0 0 0 rgb(17 22 34 / 0);
+  --shadow-1: 0 0 0 1px var(--line-faint), var(--shadow-drop);
+  --shadow-float: 0 10px 28px light-dark(rgb(17 22 34 / 0.12), rgb(0 0 0 / 0.62));
+  --shadow-2: 0 0 0 1px var(--line-faint), var(--shadow-float);
+  --shadow-3:
+    0 0 0 1px var(--line-faint),
+    0 22px 44px -14px light-dark(rgb(17 22 34 / 0.18), rgb(0 0 0 / 0.68)),
+    0 4px 15px -4px light-dark(rgb(17 22 34 / 0.16), rgb(0 0 0 / 0.52));
+
+  /* Shape */
+  --radius-xs: 4px;
+  --radius-row: 5px;
+  --radius-control: 7px;
+  --radius-surface: 9px;
+  --radius-popup: 9px;
+  --radius-window: 10px;
+  --radius-full: 9999px;
+
+  /* Spacing and sizes */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --size-sm: 30px;
+  --size: 36px;
+  --size-lg: 40px;
+  --size-item: 32px;
+  --size-icon: 16px;
+
+  /* Type */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --sans:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --leading: 20px;
+
+  --duration: 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0s;
+  }
+}

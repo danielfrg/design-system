@@ -1,0 +1,133 @@
+/* Selection highlight and text caret follow the theme accent. */
+::selection {
+  background: color-mix(in oklab, var(--accent) 28%, transparent);
+  color: var(--ink);
+}
+
+:where(input, textarea, [contenteditable]) {
+  caret-color: var(--accent);
+}
+
+/* Highlighted options read as a tinted row, without an outline. */
+:is(
+  [data-slot="menu-item"],
+  [data-slot="menu-checkbox-item"],
+  [data-slot="menu-radio-item"],
+  [data-slot="listbox-item"],
+  [data-slot="select-item"],
+  [data-slot="combobox-item"],
+  [data-slot="autocomplete-item"],
+  [data-slot="command-item"],
+  [data-slot="trigger-menu-item"]
+)[data-highlighted] {
+  box-shadow: none;
+  /* --tint is close to a dark popup, so lift the highlighted row subtly instead. */
+  background: light-dark(var(--tint), color-mix(in oklab, var(--surface-3), var(--ink) 8%));
+}
+
+/* The icon keeps its quiet color when the row is highlighted, so it does not flash. */
+:is(
+    [data-slot="menu-item"],
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"],
+    [data-slot="listbox-item"],
+    [data-slot="select-item"],
+    [data-slot="combobox-item"],
+    [data-slot="autocomplete-item"],
+    [data-slot="command-item"],
+    [data-slot="trigger-menu-item"]
+  )[data-highlighted]:not([data-destructive])
+  > :is(svg:first-child, [data-slot$="-icon"]) {
+  color: var(--muted);
+}
+
+/* Destructive options too: the red tint and text carry it, without a red outline. */
+:is(
+    [data-slot="menu-item"],
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"],
+    [data-slot="listbox-item"],
+    [data-slot="select-item"],
+    [data-slot="combobox-item"],
+    [data-slot="autocomplete-item"],
+    [data-slot="command-item"],
+    [data-slot="trigger-menu-item"]
+  )[data-destructive][data-highlighted] {
+  box-shadow: none;
+}
+
+/* The selected tab keeps a quiet edge; the tab's text carries the state. */
+[data-slot="tabs-tab"][data-selected] {
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+/* Solid buttons are a plain cobalt fill, without the outline other buttons have. */
+[data-variant="solid"]:is([data-slot="button"], [data-slot$="-trigger"], [data-slot$="-close"]),
+[data-variant="solid"]:is(
+    [data-slot="button"],
+    [data-slot$="-trigger"],
+    [data-slot$="-close"]
+  ):active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  box-shadow: var(--shadow-drop);
+}
+
+/* Controls stay steady when pressed instead of shrinking and shifting their labels. */
+:is(
+    [data-slot="button"],
+    [data-slot$="-trigger"],
+    [data-slot$="-close"],
+    [data-slot="toggle"],
+    [data-slot="toast-action"],
+    [data-slot="toolbar-button"],
+    [data-slot^="pagination-"],
+    [data-slot="calendar-next"],
+    [data-slot="calendar-previous"],
+    [data-slot="carousel-next"],
+    [data-slot="carousel-previous"],
+    [data-slot="carousel-play-toggle"],
+    [data-slot="date-picker-clear"],
+    [data-slot="date-picker-preset"]
+  ):active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  scale: none;
+}
+
+/* Group labels in the item color, so they read as headings instead of faint hints. */
+:is(
+  [data-slot="menu-group-label"],
+  [data-slot="select-group-label"],
+  [data-slot="combobox-group-label"],
+  [data-slot="autocomplete-group-label"],
+  [data-slot="listbox-group-label"],
+  [data-slot="command-group-label"],
+  [data-slot="trigger-menu-group-label"]
+) {
+  color: var(--ink);
+}
+
+/* Compact, unobtrusive toasts. */
+[data-slot="toast-region"] {
+  width: 312px;
+  margin: var(--space-3);
+}
+
+[data-slot="toast"] {
+  gap: var(--space-2);
+  padding: 9px 11px;
+  font-size: var(--text-sm);
+  box-shadow:
+    var(--shadow-float),
+    0 0 0 1px var(--line-faint);
+}
+
+[data-slot="toast-title"] {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 18px;
+}
+
+[data-slot="toast-action"] {
+  height: 26px;
+  min-width: 0;
+  padding-inline: 10px;
+  font-size: var(--text-xs);
+}
