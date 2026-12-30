@@ -42,11 +42,11 @@ dest = "resources/js/design-system"
 theme = "cadence"
 custom = ["table", "theme-toggle"]
 
-[apps.homeboard]
-path = "../homeboard"
-dest = "resources/js/design-system"
-theme = "cadence"
-custom = ["status-badge", "table", "theme-toggle"]
+[apps.home-frame]
+path = "../home-frame"
+dest = "web/src/design-system"
+theme = "os"
+custom = "*"
 
 [apps.homelab-console]
 path = "../homelab-console"
@@ -87,11 +87,23 @@ custom = ["theme-toggle"]
 [apps.os]
 path = "../os"
 dest = "resources/js/design-system"
-theme = "cadence"
-custom = ["table", "theme-toggle"]
+theme = "os"
+custom = "*"
 
 [apps.os-bookmarks-extension]
 path = "../os/extensions/bookmarks"
 dest = "src/design-system"
+theme = "os"
+custom = ["theme-toggle"]
+
+[apps.bdownloader]
+path = "../bdownloader"
+dest = "web/src/design-system"
+theme = "cadence"
+custom = ["status-badge", "table", "theme-toggle"]
+
+[apps.files]
+path = "../files"
+dest = "web/src/design-system"
 theme = "cadence"
 custom = ["theme-toggle"]
