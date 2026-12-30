@@ -16,10 +16,11 @@ import "./components.css"; // every @ui-sdk part by data-slot and state, plus th
 // layout slots (data-slot="stack", "row", "hint", "card"...)
 ```
 
-| Theme               | Look                                                                                         |
-| ------------------- | -------------------------------------------------------------------------------------------- |
-| `public/v1/ui-sdk`  | The ui-sdk docs' own demos: Geist, monochrome, square corners.                               |
-| `public/v1/cadence` | Tailwind-flavored: system fonts, cool grays, a blue primary, soft gray borders, 6px corners. |
+| Theme               | Look                                                                                                             |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `public/v1/ui-sdk`  | The ui-sdk docs' own demos: Geist, monochrome, square corners.                                                   |
+| `public/v1/cadence` | Tailwind-flavored: system fonts, cool grays, a blue primary, soft gray borders, 6px corners.                     |
+| `public/v1/os`      | Cobalt Slate dark and mineral alabaster light: cobalt primary, 7px/9px corners, no press-shrink, compact toasts. |
 
 - Put `@layer ui-sdk;` at the top of the app's global stylesheet (`app.css`), as ui-sdk asks.
 - Import order: the theme (`tokens.css`, `components.css`) and any `custom/*` CSS first, then the

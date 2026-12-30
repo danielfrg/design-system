@@ -1,6 +1,7 @@
 export const themes = [
   { value: "ui-sdk", label: "ui-sdk" },
   { value: "cadence", label: "cadence" },
+  { value: "os", label: "os" },
 ] as const;
 
 export type Theme = (typeof themes)[number]["value"];
