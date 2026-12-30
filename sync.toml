@@ -3,26 +3,8 @@
 #
 # path    the app's repo, relative to this one
 # dest    folder inside the app that is wholly owned by the sync (never edit it by hand)
-# theme   a folder in public/v1 (ui-sdk, cadence): copied to <dest>/theme/
-# custom  folders in public/v1/custom: copied to <dest>/custom/<name>/
-
-[apps.bookmarks]
-path = "../bookmarks"
-dest = "resources/js/design-system"
-theme = "cadence"
-custom = ["table", "theme-toggle"]
-
-[apps.bookmarks-extension]
-path = "../bookmarks/extension"
-dest = "src/design-system"
-theme = "cadence"
-custom = ["theme-toggle"]
-
-[apps.ciview]
-path = "../ciview"
-dest = "resources/js/design-system"
-theme = "cadence"
-custom = ["status-badge", "theme-toggle"]
+# theme   a folder in public/v1 (ui-sdk, cadence, os): copied to <dest>/theme/
+# custom  folders in public/v1/custom (or "*" for all): copied to <dest>/custom/<name>/
 
 [apps.chrome-url-redirector]
 path = "../chrome-url-redirector"
@@ -34,13 +16,13 @@ custom = ["theme-toggle"]
 path = "../chrome-website-blocker"
 dest = "src/design-system"
 theme = "cadence"
-custom = ["theme-toggle"]
+custom = ["confirm-dialog", "theme-toggle"]
 
 [apps.golinks]
 path = "../golinks"
 dest = "resources/js/design-system"
 theme = "cadence"
-custom = ["table", "theme-toggle"]
+custom = ["empty-state", "table", "theme-toggle"]
 
 [apps.home-frame]
 path = "../home-frame"
@@ -48,29 +30,11 @@ dest = "web/src/design-system"
 theme = "os"
 custom = "*"
 
-[apps.homelab-console]
-path = "../homelab-console"
-dest = "resources/js/design-system"
-theme = "cadence"
-custom = ["table", "theme-toggle", "status-badge"]
-
-[apps.notebook]
-path = "../notebook"
-dest = "resources/js/design-system"
-theme = "cadence"
-custom = ["theme-toggle"]
-
-[apps.things]
-path = "../things"
-dest = "resources/js/design-system"
-theme = "cadence"
-custom = ["status-badge", "theme-toggle"]
-
 [apps.budget]
 path = "../budget"
 dest = "resources/js/design-system"
 theme = "cadence"
-custom = []
+custom = ["modal"]
 
 [apps.sofigram]
 path = "../sofigram"
@@ -82,7 +46,7 @@ custom = []
 path = "../songbook"
 dest = "resources/js/design-system"
 theme = "cadence"
-custom = ["theme-toggle"]
+custom = ["modal", "theme-toggle"]
 
 [apps.os]
 path = "../os"
@@ -96,8 +60,8 @@ dest = "src/design-system"
 theme = "os"
 custom = ["theme-toggle"]
 
-[apps.bdownloader]
-path = "../bdownloader"
+[apps.downloader]
+path = "../downloader"
 dest = "web/src/design-system"
 theme = "cadence"
 custom = ["status-badge", "table", "theme-toggle"]
