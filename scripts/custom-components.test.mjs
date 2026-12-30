@@ -19,7 +19,15 @@ const themeTokens = ["ui-sdk", "cadence", "os"].map((t) => ({
   props: rootTokens(`../public/v1/${t}/tokens.css`),
 }));
 
-const expectedCustom = ["status-badge", "table", "theme-toggle", "empty-state", "spinner"];
+const expectedCustom = [
+  "status-badge",
+  "table",
+  "theme-toggle",
+  "empty-state",
+  "spinner",
+  "modal",
+  "confirm-dialog",
+];
 
 test("all expected custom components exist with index.ts, stylesheet, gallery registration and demos", () => {
   const customRoot = new URL("../public/v1/custom", import.meta.url);

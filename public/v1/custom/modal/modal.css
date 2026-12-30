@@ -1,0 +1,30 @@
+/*
+ * Modal: a sized ui-sdk Dialog wrapper with title, optional description, scrollable body and footer.
+ * Reads only tokens.css. Copy this folder into an app and import modal.css once.
+ */
+
+[data-slot="dialog-content"].ds-modal {
+  width: min(32rem, calc(100% - 2rem));
+
+  &[data-size="sm"] {
+    width: min(24rem, calc(100% - 2rem));
+  }
+
+  &[data-size="lg"] {
+    width: min(44rem, calc(100% - 2rem));
+  }
+}
+
+.ds-modal-header {
+  padding-inline-end: var(--size-sm);
+}
+
+.ds-modal-body {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.ds-modal-footer {
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

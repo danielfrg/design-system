@@ -126,6 +126,38 @@ export const customPages: CustomPage[] = [
       },
     ],
   },
+  {
+    id: "custom-modal",
+    label: "Modal",
+    description:
+      "A sized (`sm`, `md`, `lg`) wrapper around ui-sdk's Dialog with title, optional description, scrollable body, footer row, and close button.",
+    folder: "public/v1/custom/modal",
+    demos: [
+      {
+        file: "demo",
+        heading: "Overview",
+        intro:
+          "Mount conditionally with `onclose` or control with `bind:open`. Debounces duplicate Escape events from nested inputs.",
+        caption: "Open each size to compare widths and footer alignment.",
+      },
+    ],
+  },
+  {
+    id: "custom-confirm-dialog",
+    label: "Confirm Dialog",
+    description:
+      "A destructive or standard confirmation wrapper around ui-sdk's AlertDialog that locks dismissal while an async action runs and shows inline errors on failure.",
+    folder: "public/v1/custom/confirm-dialog",
+    demos: [
+      {
+        file: "demo",
+        heading: "Overview",
+        intro:
+          "Pass a sync or async `onconfirm` handler. While a promise is pending, buttons disable and Escape/backdrop dismissal is blocked; rejected errors render inside the dialog.",
+        caption: "Try the async confirm with and without simulated failure.",
+      },
+    ],
+  },
 ];
 
 const modules = import.meta.glob<Component>("./custom/*/*.svelte", { import: "default" });
