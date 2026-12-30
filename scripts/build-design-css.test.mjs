@@ -172,4 +172,35 @@ for (const theme of ["ui-sdk", "cadence", "os"]) {
       }
     });
   });
+
+  test(`${theme} components.css does not leak the dashed demo box onto menu-context-trigger`, () => {
+    const css = readFileSync(
+      new URL(`../public/v1/${theme}/components.css`, import.meta.url),
+      "utf8",
+    );
+    let leaked = false;
+    postcss.parse(css).walkRules((rule) => {
+      if (rule.selector.includes('data-slot="menu-context-trigger"')) {
+        leaked = true;
+      }
+    });
+    assert.equal(
+      leaked,
+      false,
+      `${theme}/components.css should not style menu-context-trigger as a demo box`,
+    );
+  });
 }
+
+test("demo.css scopes the menu-context-trigger demo box to menu/context-menu only", () => {
+  const css = readFileSync(new URL("../src/gallery/demo.css", import.meta.url), "utf8");
+  let scopedToDocsDemo = false;
+  let unscoped = false;
+  postcss.parse(css).walkRules((rule) => {
+    if (!rule.selector.includes('data-slot="menu-context-trigger"')) return;
+    if (rule.selector.includes('[data-example="menu/context-menu"]')) scopedToDocsDemo = true;
+    else unscoped = true;
+  });
+  assert.ok(scopedToDocsDemo, "demo.css should keep the dashed box for menu/context-menu");
+  assert.equal(unscoped, false, "demo.css should not apply the dashed box to other demos");
+});

@@ -520,6 +520,26 @@
   :scope[data-example="menu/disabled"] {
     min-height: 24rem;
   }
+  :scope[data-example="menu/context-menu"] [data-slot="menu-context-trigger"] {
+    display: grid;
+    box-sizing: border-box;
+    place-items: center;
+    width: 24rem;
+    max-width: 100%;
+    height: 9rem;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-surface);
+    background: var(--surface-1);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    text-align: center;
+    user-select: none;
+    &[data-open] {
+      border-color: var(--ink);
+      background: var(--tint);
+      color: var(--ink);
+    }
+  }
   :scope[data-example="menu/animation"] {
     &
       [data-slot="menu-content"][data-presentation="sheet"]

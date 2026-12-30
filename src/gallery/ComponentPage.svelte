@@ -1,6 +1,6 @@
 <script lang="ts">
   import DemoPreview from "./DemoPreview.svelte";
-  import { demos, loadDemo } from "./demos";
+  import { demosFor, loadDemo } from "./demos";
 
   interface Props {
     id: string;
@@ -9,7 +9,7 @@
 
   let { id, description }: Props = $props();
 
-  const entry = $derived(demos[id] ?? { dir: id, demos: [] });
+  const entry = $derived(demosFor(id));
 </script>
 
 {#snippet text(value: string)}
@@ -20,7 +20,7 @@
 
 <p class="page__lead">{description}</p>
 {#each entry.demos as demo (demo.file)}
-  {@const loaded = loadDemo(entry.dir, demo.file)}
+  {@const loaded = loadDemo(entry.dir, demo.file, demo.extra)}
   <section class="section">
     {#if demo.heading !== "Overview"}<h3 class="section__title">{demo.heading}</h3>{/if}
     {#if demo.intro && demo.intro !== description}<p class="section__text">

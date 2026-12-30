@@ -183,6 +183,16 @@ const partElements = /^(ul|ol|dl|table)$/;
 function place(node, out) {
   if (node.type === "comment") return;
   if (node.type === "rule") {
+    // The vendored docs draw a 24rem x 9rem dashed dropzone on menu-context-trigger; keep that
+    // demo box on the single docs example so real apps can wrap any row or surface cleanly.
+    if (node.selector.trim() === '[data-slot="menu-context-trigger"]') {
+      out.demo.append(
+        node.clone({
+          selector: ':scope[data-example="menu/context-menu"] [data-slot="menu-context-trigger"]',
+        }),
+      );
+      return;
+    }
     const kind = classify(node.selector);
     out[kind].append(node.clone());
     const elements = node.selectors.map((sel) => sel.trim());
