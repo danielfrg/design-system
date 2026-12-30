@@ -2,6 +2,8 @@ import { mount } from "svelte";
 // The design system's tokens.css and components.css load as <link>s from
 // public/v1/<theme>, exactly as other projects use them: see index.html and theme.ts.
 // Custom components, each copied into apps with its own stylesheet.
+import "../public/v1/custom/empty-state/empty-state.css";
+import "../public/v1/custom/spinner/spinner.css";
 import "../public/v1/custom/status-badge/status-badge.css";
 import "../public/v1/custom/table/table.css";
 import "../public/v1/custom/theme-toggle/theme-toggle.css";

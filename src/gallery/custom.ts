@@ -96,6 +96,36 @@ export const customPages: CustomPage[] = [
       },
     ],
   },
+  {
+    id: "custom-empty-state",
+    label: "Empty State",
+    description:
+      "A dashed placeholder surface with a title, optional description, optional icon, and an action slot.",
+    folder: "public/v1/custom/empty-state",
+    demos: [
+      {
+        file: "demo",
+        heading: "Overview",
+        intro: "",
+        caption: "An empty state with an icon and primary action, and a compact text-only state.",
+      },
+    ],
+  },
+  {
+    id: "custom-spinner",
+    label: "Spinner",
+    description:
+      'An accessible loading ring (`role="status"`) sized in pixels with reduced-motion support.',
+    folder: "public/v1/custom/spinner",
+    demos: [
+      {
+        file: "demo",
+        heading: "Overview",
+        intro: "",
+        caption: "Three sizes and an inline loading row.",
+      },
+    ],
+  },
 ];
 
 const modules = import.meta.glob<Component>("./custom/*/*.svelte", { import: "default" });
