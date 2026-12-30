@@ -4,7 +4,9 @@ import { mount } from "svelte";
 // Custom components, each copied into apps with its own stylesheet.
 import "../public/v1/custom/confirm-dialog/confirm-dialog.css";
 import "../public/v1/custom/empty-state/empty-state.css";
+import "../public/v1/custom/kbd/kbd.css";
 import "../public/v1/custom/modal/modal.css";
+import "../public/v1/custom/settings-card/settings-card.css";
 import "../public/v1/custom/spinner/spinner.css";
 import "../public/v1/custom/status-badge/status-badge.css";
 import "../public/v1/custom/table/table.css";

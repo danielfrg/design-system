@@ -1,0 +1,29 @@
+/*
+ * Kbd: bordered keycap badges for single keys or shortcut chords.
+ * Reads only tokens.css. Copy this folder into an app and import kbd.css once.
+ */
+
+.ds-kbd-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ds-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 5px;
+  border: 1px solid var(--line-faint);
+  border-bottom-color: var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}

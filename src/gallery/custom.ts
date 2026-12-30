@@ -158,6 +158,37 @@ export const customPages: CustomPage[] = [
       },
     ],
   },
+  {
+    id: "custom-kbd",
+    label: "Kbd",
+    description: "Bordered monospace keycap badges for single keys or multi-key shortcut chords.",
+    folder: "public/v1/custom/kbd",
+    demos: [
+      {
+        file: "demo",
+        heading: "Overview",
+        intro:
+          'Pass `keys={[...]}` for a chord group or children for a single keycap. Distinct from ui-sdk\'s plain inline `[data-slot="kbd"]` hints inside menu rows.',
+        caption: "Standalone keycaps, shortcut chords, and a compact shortcut list.",
+      },
+    ],
+  },
+  {
+    id: "custom-settings-card",
+    label: "Settings Card",
+    description:
+      "A grouped surface of divided setting rows with a section header, optional metadata slot, row labels, descriptions, and right-aligned controls.",
+    folder: "public/v1/custom/settings-card",
+    demos: [
+      {
+        file: "demo",
+        heading: "Overview",
+        intro:
+          "Compose `SettingsCard` with one or more `SettingsRow` items. Rows stack automatically on narrow screens.",
+        caption: "A settings section with a status badge, switch, select, and destructive action.",
+      },
+    ],
+  },
 ];
 
 const modules = import.meta.glob<Component>("./custom/*/*.svelte", { import: "default" });

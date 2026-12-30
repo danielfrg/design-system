@@ -27,6 +27,8 @@ const expectedCustom = [
   "spinner",
   "modal",
   "confirm-dialog",
+  "kbd",
+  "settings-card",
 ];
 
 test("all expected custom components exist with index.ts, stylesheet, gallery registration and demos", () => {
