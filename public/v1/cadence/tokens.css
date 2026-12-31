@@ -77,11 +77,54 @@
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --leading: 20px;
 
+  /* Motion */
   --duration: 0.15s;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: linear(
+    0,
+    0.012,
+    0.047 2.2%,
+    0.184 5%,
+    0.562 11.4%,
+    0.785 15.8%,
+    0.935 20.4%,
+    1.022 25.4%,
+    1.053 29.8%,
+    1.055 34.4%,
+    1.031 44.2%,
+    1.007 55.6%,
+    0.998 67.8%,
+    1
+  );
+  --ease-spring-snappy: linear(
+    0,
+    0.016,
+    0.064 2.4%,
+    0.25 5.6%,
+    0.68 12.2%,
+    0.91 17.6%,
+    1.032 23.8%,
+    1.062 28.4%,
+    1.041 36.2%,
+    1.008 48.4%,
+    0.998 62%,
+    1
+  );
+  --dur-fast: 130ms;
+  --dur-base: 220ms;
+  --dur-spring: 420ms;
+  --dur-slow: 540ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration: 0s;
+    --ease-spring: ease-out;
+    --ease-spring-snappy: ease-out;
+    --dur-fast: 0s;
+    --dur-base: 120ms;
+    --dur-spring: 140ms;
+    --dur-slow: 160ms;
   }
 }

@@ -1,0 +1,75 @@
+/*
+ * FilterChips: keyed filter/tag pills where only newly added pills pop in and only
+ * removed pills shrink out, leaving existing chips steady.
+ * Reads only tokens.css. Copy this folder into an app and import filter-chips.css once.
+ */
+
+.ds-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ds-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 5px 0 9px;
+  border: 1px solid color-mix(in oklab, var(--accent) 40%, var(--line-faint));
+  border-radius: var(--radius-row);
+  background: color-mix(in oklab, var(--accent) 13%, transparent);
+  color: var(--accent);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.ds-filter-chip[data-tone="neutral"] {
+  border-color: var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.ds-filter-chip:not(:has(.ds-filter-chip-remove)) {
+  padding-inline: 9px;
+}
+
+.ds-filter-chip-prefix {
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.ds-filter-chip-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: inherit;
+  opacity: 0.72;
+  cursor: pointer;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.ds-filter-chip-remove:hover {
+  opacity: 1;
+  background: color-mix(in oklab, currentColor 14%, transparent);
+}
+
+.ds-filter-chip-remove svg {
+  width: 11px;
+  height: 11px;
+}
+
+.ds-filter-chips-trailing {
+  display: inline-flex;
+  align-items: center;
+}

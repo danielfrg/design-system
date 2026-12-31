@@ -1,0 +1,132 @@
+/*
+ * SlidingIndicator: spring-gliding active indicator for icon rails, sidebars, tabs,
+ * week strips, and @ui-sdk/svelte/pagination lists.
+ * Reads only tokens.css. Copy this folder into an app and import sliding-indicator.css once.
+ */
+
+.ds-sliding-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, width, height;
+}
+
+.ds-sliding-indicator[data-visible] {
+  opacity: 1;
+}
+
+.ds-sliding-indicator[data-ready] {
+  transition:
+    transform var(--dur-spring) var(--ease-spring-snappy),
+    width var(--dur-spring) var(--ease-spring-snappy),
+    height var(--dur-spring) var(--ease-spring-snappy),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+/* Flat tint highlight (sidebars, week strips, nav lists). */
+.ds-sliding-indicator[data-variant="pill"] {
+  border-radius: var(--radius-row);
+  background: var(--tint);
+}
+
+/* Elevated card highlight (segmented controls, @ui-sdk/svelte/pagination). */
+.ds-sliding-indicator[data-variant="card"] {
+  border-radius: var(--radius-control);
+  background: var(--surface-3);
+  box-shadow:
+    inset 0 0 0 1px var(--line-faint),
+    var(--shadow-drop);
+}
+
+/* Clean flat rectangle edge bar (48px icon rails, tab underlines). */
+.ds-sliding-indicator[data-variant="bar"] {
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.ds-sliding-indicator[data-variant="bar"][data-axis="y"] {
+  inset-inline-start: 0;
+  width: 2.5px;
+}
+
+.ds-sliding-indicator[data-variant="bar"][data-axis="x"] {
+  top: auto;
+  bottom: 0;
+  height: 2px;
+}
+
+/* Helper class for any container holding a SlidingIndicator: keeps items stacked above it. */
+.ds-sliding-host {
+  position: relative;
+}
+
+.ds-sliding-host > :not(.ds-sliding-indicator) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Opt-in gliding pill styling for @ui-sdk/svelte/pagination lists. */
+[data-slot="pagination-list"].ds-gliding-pagination {
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line-faint);
+  border-radius: var(--radius-surface);
+  background: var(--surface-2);
+}
+
+[data-slot="pagination-list"].ds-gliding-pagination > :not(.ds-sliding-indicator) {
+  position: relative;
+  z-index: 1;
+}
+
+[data-slot="pagination-list"].ds-gliding-pagination
+  [data-slot="pagination-link"]:is([aria-current="page"], [data-current], [data-active]) {
+  background: transparent;
+  box-shadow: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+[data-slot="pagination-list"].ds-gliding-pagination .ds-sliding-indicator[data-variant="card"] {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--accent) 42%, var(--line-faint)),
+    var(--shadow-drop);
+}
+
+/* Opt-in gliding segmented control styling for @ui-sdk/svelte/tabs lists. */
+[data-slot="tabs-list"].ds-segmented {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  width: fit-content;
+  padding: 3px;
+  border: 1px solid var(--line-faint);
+  border-radius: var(--radius-surface);
+  background: var(--surface-2);
+}
+
+[data-slot="tabs-list"].ds-segmented > :not(.ds-sliding-indicator) {
+  position: relative;
+  z-index: 1;
+}
+
+[data-slot="tabs-list"].ds-segmented [data-slot="tabs-tab"] {
+  min-height: 28px;
+  padding-inline: 11px;
+  border-radius: var(--radius-control);
+  background: transparent;
+  box-shadow: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+[data-slot="tabs-list"].ds-segmented [data-slot="tabs-tab"][data-selected] {
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font-weight: 600;
+}

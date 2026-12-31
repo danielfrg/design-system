@@ -1,0 +1,26 @@
+/*
+ * Disclosure: smooth spring height/opacity collapsible container using CSS grid-template-rows.
+ * Reads only tokens.css. Copy this folder into an app and import disclosure.css once.
+ */
+
+.ds-disclosure {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--dur-spring) var(--ease-spring),
+    opacity var(--dur-base) var(--ease-out);
+}
+
+.ds-disclosure[data-open="false"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--dur-base) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.ds-disclosure-inner {
+  min-height: 0;
+  overflow: hidden;
+}

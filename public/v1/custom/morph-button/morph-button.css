@@ -1,0 +1,94 @@
+/*
+ * MorphButton: zero-layout-jump action button built on @ui-sdk/svelte/button that smoothly
+ * morphs between idle, radial spinner, done, and error states.
+ * Reads only tokens.css (with local success fallback). Copy this folder and import morph-button.css once.
+ */
+
+:root,
+[data-color-scheme] {
+  --morph-done: light-dark(#1f7a4d, #2d8f5f);
+}
+
+[data-slot="button"].ds-morph-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+[data-slot="button"].ds-morph-btn[data-morph-state="loading"]:disabled {
+  opacity: 1;
+  cursor: progress;
+}
+
+[data-slot="button"].ds-morph-btn[data-variant="solid"][data-morph-state="done"] {
+  background: var(--morph-done);
+  color: var(--on-fill);
+}
+
+[data-slot="button"].ds-morph-btn[data-variant="solid"][data-morph-state="error"] {
+  background: var(--danger);
+  color: var(--on-fill);
+}
+
+/* All four layers occupy one CSS grid cell so the button keeps a steady width. */
+.ds-morph-stack {
+  display: inline-grid;
+  place-items: center;
+}
+
+.ds-morph-layer {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-spring) var(--ease-spring-snappy),
+    filter var(--dur-base) var(--ease-out);
+}
+
+.ds-morph-layer[data-active="false"] {
+  opacity: 0;
+  transform: translateY(8px) scale(0.94);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.ds-morph-layer[data-active="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.ds-morph-layer svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.ds-morph-spinner {
+  width: 15px;
+  height: 15px;
+  animation: ds-morph-spin 0.8s steps(8, end) infinite;
+}
+
+@keyframes ds-morph-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-morph-layer[data-active="false"] {
+    transform: none;
+    filter: none;
+  }
+  .ds-morph-spinner {
+    animation-duration: 2.4s;
+  }
+}

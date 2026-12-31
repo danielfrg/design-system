@@ -208,6 +208,46 @@ for (const theme of ["ui-sdk", "cadence", "os"]) {
   });
 }
 
+test("all themes define the shared motion tokens and reduced-motion fallbacks", () => {
+  const motionTokens = [
+    "--ease-out",
+    "--ease-in-out",
+    "--ease-spring",
+    "--ease-spring-snappy",
+    "--dur-fast",
+    "--dur-base",
+    "--dur-spring",
+    "--dur-slow",
+  ];
+  for (const theme of ["ui-sdk", "cadence", "os"]) {
+    const props = rootCustomProps(`../public/v1/${theme}/tokens.css`);
+    for (const token of motionTokens) {
+      assert.ok(props.has(token), `${theme}/tokens.css is missing motion token ${token}`);
+    }
+  }
+});
+
+test("os switch thumb uses spring glide and shadow without squash-and-stretch width changes", () => {
+  const css = readFileSync(new URL("../public/v1/os/components.css", import.meta.url), "utf8");
+  const root = postcss.parse(css);
+  let hasSpringTranslate = false;
+  let hasActiveStretch = false;
+  root.walkRules((rule) => {
+    if (rule.selector === '[data-slot="switch-thumb"]') {
+      rule.walkDecls("transition", (decl) => {
+        if (decl.value.includes("var(--ease-spring-snappy)")) hasSpringTranslate = true;
+      });
+    }
+    if (rule.selector.includes("switch") && rule.selector.includes(":active")) {
+      rule.walkDecls("width", () => {
+        hasActiveStretch = true;
+      });
+    }
+  });
+  assert.ok(hasSpringTranslate, "expected spring translate transition on switch-thumb");
+  assert.equal(hasActiveStretch, false, "switch-thumb should not stretch width on :active");
+});
+
 test("demo.css scopes the menu-context-trigger demo box to menu/context-menu only", () => {
   const css = readFileSync(new URL("../src/gallery/demo.css", import.meta.url), "utf8");
   let scopedToDocsDemo = false;

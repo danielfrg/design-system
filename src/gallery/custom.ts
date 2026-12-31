@@ -205,6 +205,86 @@ export const customPages: CustomPage[] = [
       },
     ],
   },
+  {
+    id: "custom-number-flow",
+    label: "Number Flow",
+    description:
+      "Zero-dependency rolling odometer digits (`NumberFlow`) and a centered `@ui-sdk/svelte/number-input` stepper (`NumberStepper`).",
+    folder: "public/v1/custom/number-flow",
+    demos: [
+      {
+        file: "demo",
+        heading: "Overview",
+        intro:
+          "Pass a number or preformatted string to `NumberFlow` (with optional `Intl.NumberFormat` options). Use `NumberStepper` for compact stepped quantities built on ui-sdk's NumberInput.",
+        caption: "Step calories, switch months, or step servings to see digits roll.",
+      },
+    ],
+  },
+  {
+    id: "custom-disclosure",
+    label: "Disclosure",
+    description:
+      "A spring-animated collapsible container using CSS `grid-template-rows` without manual height measurement.",
+    folder: "public/v1/custom/disclosure",
+    demos: [
+      {
+        file: "demo",
+        heading: "Overview",
+        intro:
+          "Toggle `open` to expand or fold content smoothly. Sets `inert` and `aria-hidden` while collapsed.",
+        caption: "Press the heading row to fold and expand the transactions.",
+      },
+    ],
+  },
+  {
+    id: "custom-sliding-indicator",
+    label: "Sliding Indicator",
+    description:
+      "A spring-gliding active indicator for icon rails (`bar`), sidebars and week strips (`pill`), and ui-sdk Tabs or Pagination (`card`).",
+    folder: "public/v1/custom/sliding-indicator",
+    demos: [
+      {
+        file: "demo",
+        heading: "Overview",
+        intro:
+          "Drop `SlidingIndicator` inside any positioned container (or `.ds-sliding-host`, `.ds-segmented`, `.ds-gliding-pagination`) and it tracks the active item automatically.",
+        caption: "Try switching tabs, pagination pages, and vertical rail/sidebar items.",
+      },
+    ],
+  },
+  {
+    id: "custom-morph-button",
+    label: "Morph Button",
+    description:
+      "A zero-layout-jump action button built on `@ui-sdk/svelte/button` that smoothly morphs between idle, radial spinner, done, and error states.",
+    folder: "public/v1/custom/morph-button",
+    demos: [
+      {
+        file: "demo",
+        heading: "Overview",
+        intro:
+          'Drive `state` with `"idle" | "loading" | "done" | "error"`. All layers share one CSS grid cell so the button width never jumps.',
+        caption: "Press Save changes or Restart workload to preview the morph sequence.",
+      },
+    ],
+  },
+  {
+    id: "custom-filter-chips",
+    label: "Filter Chips",
+    description:
+      "Keyed filter/tag pills where only newly added chips pop in and only removed chips shrink out, leaving existing chips steady.",
+    folder: "public/v1/custom/filter-chips",
+    demos: [
+      {
+        file: "demo",
+        heading: "Overview",
+        intro:
+          "Pass an array of `{ id, label, prefix?, tone? }` items with `onremove` and an optional `trailing` snippet for an add button.",
+        caption: "Add and remove filters to verify only the changed chip animates.",
+      },
+    ],
+  },
 ];
 
 const modules = import.meta.glob<Component>("./custom/*/*.svelte", { import: "default" });

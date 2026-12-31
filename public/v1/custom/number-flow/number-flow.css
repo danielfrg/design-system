@@ -1,0 +1,177 @@
+/*
+ * NumberFlow & NumberStepper: zero-dependency rolling odometer digits and a compact
+ * @ui-sdk/svelte/number-input stepper with centered rolling digits.
+ * Reads only tokens.css. Copy this folder into an app and import number-flow.css once.
+ */
+
+.ds-number-flow {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.ds-number-flow-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ds-number-flow-visual {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.ds-number-flow-char {
+  display: inline-block;
+}
+
+.ds-number-flow-digit {
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+  vertical-align: -0.15em;
+}
+
+.ds-number-flow-track {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-number-flow[data-animated] .ds-number-flow-track {
+  transition: transform var(--dur-slow) var(--ease-spring);
+  will-change: transform;
+}
+
+.ds-number-flow-track > span {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15em;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-number-flow[data-animated] .ds-number-flow-track {
+    transition: none;
+  }
+}
+
+/* NumberStepper built on @ui-sdk/svelte/number-input */
+.ds-stepper {
+  display: inline-flex;
+}
+
+.ds-stepper [data-slot="number-input-group"].ds-stepper-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 3px;
+  border: 1px solid var(--line-faint);
+  border-radius: var(--radius-full);
+  box-shadow: none;
+  background: var(--surface-2);
+}
+
+.ds-stepper [data-slot="number-input-group"].ds-stepper-group:focus-within {
+  border-color: var(--edge-active);
+  box-shadow: 0 0 0 3px var(--halo);
+}
+
+.ds-stepper
+  :is([data-slot="number-input-decrement"], [data-slot="number-input-increment"]).ds-stepper-btn {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--line-faint);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-drop);
+  background: var(--surface-3);
+  color: var(--ink);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.ds-stepper
+  :is(
+    [data-slot="number-input-decrement"],
+    [data-slot="number-input-increment"]
+  ).ds-stepper-btn:hover:not(:disabled, [data-disabled]) {
+  border-color: var(--edge-hover);
+  background: var(--surface-1);
+}
+
+.ds-stepper
+  :is([data-slot="number-input-decrement"], [data-slot="number-input-increment"]).ds-stepper-btn:is(
+    :disabled,
+    [data-disabled]
+  ) {
+  opacity: 0.4;
+}
+
+.ds-stepper .ds-stepper-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ds-stepper-readout {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  height: 28px;
+  padding-inline: 6px;
+}
+
+/* Keep the native spinbutton input focusable for keyboard arrows/Home/End while showing the
+   centered NumberFlow readout cleanly in its place. */
+.ds-stepper [data-slot="number-input-control"].ds-stepper-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  text-align: center;
+}
+
+.ds-stepper [data-slot="number-input-control"].ds-stepper-input:focus {
+  outline: 0;
+  box-shadow: none;
+}
+
+.ds-stepper-flow {
+  pointer-events: none;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.ds-stepper-flow .ds-number-flow-digit {
+  vertical-align: 0;
+}

@@ -30,6 +30,11 @@ const expectedCustom = [
   "kbd",
   "settings-card",
   "log-viewer",
+  "number-flow",
+  "disclosure",
+  "sliding-indicator",
+  "morph-button",
+  "filter-chips",
 ];
 
 test("all expected custom components exist with index.ts, stylesheet, gallery registration and demos", () => {
