@@ -138,14 +138,20 @@ function semanticTokens(root) {
       value === "color-mix(in oklab, var(--ink) 86%, var(--paper))"
     ) {
       decl.value = "var(--fill-hover)";
-    } else if (decl.prop === "box-shadow" && /inset 0 0 0 1(\.5)?px var\(--ink\)/.test(value)) {
+    } else if (
+      decl.prop === "box-shadow" &&
+      /(?:inset )?0 0 0 1(\.5)?px var\(--ink\)/.test(value)
+    ) {
       const states = chain(decl);
       const edge = activeState.test(states)
         ? "--edge-active"
         : hoverState.test(states)
           ? "--edge-hover"
           : "--edge";
-      decl.value = decl.value.replace(/(inset 0 0 0 1(?:\.5)?px) var\(--ink\)/g, `$1 var(${edge})`);
+      decl.value = decl.value.replace(
+        /((?:inset )?0 0 0 1(?:\.5)?px) var\(--ink\)/g,
+        `$1 var(${edge})`,
+      );
     }
   });
 }

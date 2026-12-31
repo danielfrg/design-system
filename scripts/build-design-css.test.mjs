@@ -190,6 +190,22 @@ for (const theme of ["ui-sdk", "cadence", "os"]) {
       `${theme}/components.css should not style menu-context-trigger as a demo box`,
     );
   });
+
+  test(`${theme} components.css uses --edge-active for checked choice cards`, () => {
+    const css = readFileSync(
+      new URL(`../public/v1/${theme}/components.css`, import.meta.url),
+      "utf8",
+    );
+    let checkedShadow = null;
+    postcss.parse(css).walkRules((rule) => {
+      if (rule.selector.includes(":has([data-checked])")) {
+        rule.walkDecls("box-shadow", (decl) => {
+          checkedShadow = decl.value;
+        });
+      }
+    });
+    assert.equal(checkedShadow, "0 0 0 1px var(--edge-active)");
+  });
 }
 
 test("demo.css scopes the menu-context-trigger demo box to menu/context-menu only", () => {

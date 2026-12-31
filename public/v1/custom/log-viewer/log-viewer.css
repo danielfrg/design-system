@@ -4,6 +4,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  width: 100%;
   min-width: 0;
 }
 
@@ -17,39 +18,13 @@
 .ds-log-toolbar .ds-log-search {
   flex: 1 1 12rem;
   min-width: 10rem;
-  max-width: 20rem;
-  height: var(--size-sm);
+  max-width: 22rem;
 }
 
-.ds-log-levels {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-}
-
-.ds-log-pill {
-  display: inline-flex;
-  align-items: center;
+.ds-log-levels [data-slot="toggle"] {
   gap: 5px;
-  height: var(--size-sm);
-  padding: 0 var(--space-2);
-  border: 1px solid var(--line-faint);
-  border-radius: var(--radius-control);
-  background: var(--surface-2);
-  color: var(--ink);
-  font: inherit;
+  padding-inline: var(--space-2);
   font-size: var(--text-xs);
-  cursor: pointer;
-}
-
-.ds-log-pill:hover {
-  background: var(--tint);
-}
-
-.ds-log-pill[aria-pressed="true"] {
-  border-color: transparent;
-  background: var(--fill);
-  color: var(--on-fill);
 }
 
 .ds-log-count {
@@ -73,7 +48,7 @@
 
 .ds-log-list {
   margin: 0;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2) 0;
   overflow-y: auto;
   border: 1px solid var(--line-faint);
   border-radius: var(--radius-surface);
@@ -89,8 +64,8 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 var(--space-3);
-  padding: 1px var(--space-1);
-  border-radius: var(--radius-row);
+  padding: 2px var(--space-3);
+  border-radius: 0;
 }
 
 .ds-log-row[data-level="error"] {

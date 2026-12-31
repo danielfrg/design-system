@@ -2,6 +2,7 @@
   import { Check, Copy, Pause, Play, RefreshCw } from "@lucide/svelte";
   import { Button } from "@ui-sdk/svelte/button";
   import { Input } from "@ui-sdk/svelte/input";
+  import { Toggle, ToggleGroup } from "@ui-sdk/svelte/toggle";
   import type { HTMLAttributes } from "svelte/elements";
   import type { LogLevel, LogLine } from "./index";
 
@@ -12,6 +13,7 @@
     emptyText?: string;
     errorText?: string;
     maxHeight?: string;
+    onrefresh?: () => void;
   }
 
   let {
@@ -21,9 +23,17 @@
     emptyText = "No log entries yet.",
     errorText = "Could not load logs. Trying again…",
     maxHeight = "",
+    onrefresh,
     class: className,
     ...rest
   }: Props = $props();
+
+  const LEVELS = [
+    ["all", "All"],
+    ["info", "Info"],
+    ["warn", "Warn"],
+    ["error", "Error"],
+  ] as const;
 
   let fetchedLines = $state.raw<LogLine[]>();
   let isFailing = $state(false);
@@ -113,9 +123,24 @@
     };
   });
 
+  function handleLevelChange(next: string[]) {
+    const chosen = next[0];
+    if (chosen === "all" || chosen === "info" || chosen === "warn" || chosen === "error") {
+      level = chosen;
+    }
+  }
+
+  function handleRefresh() {
+    if (staticLines !== undefined) {
+      onrefresh?.();
+    } else {
+      refreshNonce += 1;
+    }
+  }
+
   async function copyVisible() {
     const text = visible
-      .map((line) => `${new Date(line.time).toISOString()} [${levelOf(line)}] ${line.text}`)
+      .map((line) => `${new Date(line.time).toISOString()} [${line.resolvedLevel}] ${line.text}`)
       .join("\n");
     try {
       await navigator.clipboard.writeText(text);
@@ -138,46 +163,45 @@
       placeholder="Filter logs…"
       bind:value={search}
     />
-    <div class="ds-log-levels" role="group" aria-label="Filter by level">
-      {#each [["all", "All"], ["info", "Info"], ["warn", "Warn"], ["error", "Error"]] as const as [id, label] (id)}
-        <button
-          type="button"
-          class="ds-log-pill"
-          data-level={id}
-          aria-pressed={level === id}
-          onclick={() => (level = id)}
-        >
+    <ToggleGroup
+      class="ds-log-levels"
+      value={[level]}
+      deselectable={false}
+      aria-label="Filter by level"
+      onValueChange={handleLevelChange}
+    >
+      {#each LEVELS as [id, label] (id)}
+        <Toggle value={id}>
           <span>{label}</span>
           {#if counts[id] > 0}<span class="ds-log-count">{counts[id]}</span>{/if}
-        </button>
+        </Toggle>
       {/each}
-    </div>
+    </ToggleGroup>
     <div class="ds-log-actions">
-      {#if staticLines === undefined}
-        <Button
-          data-variant="ghost"
-          data-size="sm"
-          type="button"
-          title={paused ? "Resume auto-refresh" : "Pause auto-refresh"}
-          aria-label={paused ? "Resume auto-refresh" : "Pause auto-refresh"}
-          onclick={() => (paused = !paused)}
-        >
-          {#if paused}<Play size={14} aria-hidden="true" />{:else}<Pause
-              size={14}
-              aria-hidden="true"
-            />{/if}
-        </Button>
-        <Button
-          data-variant="ghost"
-          data-size="sm"
-          type="button"
-          title="Refresh now"
-          aria-label="Refresh now"
-          onclick={() => (refreshNonce += 1)}
-        >
-          <RefreshCw size={14} aria-hidden="true" />
-        </Button>
-      {/if}
+      <Button
+        data-variant="ghost"
+        data-size="sm"
+        type="button"
+        title={paused ? "Resume auto-refresh" : "Pause auto-refresh"}
+        aria-label={paused ? "Resume auto-refresh" : "Pause auto-refresh"}
+        aria-pressed={paused}
+        onclick={() => (paused = !paused)}
+      >
+        {#if paused}<Play size={14} aria-hidden="true" />{:else}<Pause
+            size={14}
+            aria-hidden="true"
+          />{/if}
+      </Button>
+      <Button
+        data-variant="ghost"
+        data-size="sm"
+        type="button"
+        title="Refresh now"
+        aria-label="Refresh now"
+        onclick={handleRefresh}
+      >
+        <RefreshCw size={14} aria-hidden="true" />
+      </Button>
       <Button
         data-variant="ghost"
         data-size="sm"

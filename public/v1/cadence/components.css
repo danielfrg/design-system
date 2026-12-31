@@ -269,7 +269,7 @@ input[type="range"],
   }
   &:has([data-checked]) {
     background: var(--tint);
-    box-shadow: 0 0 0 1px var(--ink);
+    box-shadow: 0 0 0 1px var(--edge-active);
   }
   & [data-slot="stack"] {
     gap: var(--space-1);

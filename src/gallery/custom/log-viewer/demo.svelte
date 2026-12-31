@@ -25,4 +25,13 @@
   ];
 </script>
 
-<LogViewer lines={sample} maxHeight="16rem" />
+<div class="log-viewer-demo">
+  <LogViewer lines={sample} maxHeight="16rem" />
+</div>
+
+<style>
+  .log-viewer-demo {
+    width: 100%;
+    min-height: 12rem;
+  }
+</style>
