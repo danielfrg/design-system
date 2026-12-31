@@ -64,10 +64,10 @@ custom = ["theme-toggle"]
 path = "../downloader"
 dest = "web/src/design-system"
 theme = "cadence"
-custom = ["status-badge", "table", "theme-toggle"]
+custom = ["log-viewer", "status-badge", "table", "theme-toggle"]
 
 [apps.files]
 path = "../files"
 dest = "web/src/design-system"
 theme = "cadence"
-custom = ["theme-toggle"]
+custom = ["log-viewer", "theme-toggle"]

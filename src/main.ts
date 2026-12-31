@@ -5,6 +5,7 @@ import { mount } from "svelte";
 import "../public/v1/custom/confirm-dialog/confirm-dialog.css";
 import "../public/v1/custom/empty-state/empty-state.css";
 import "../public/v1/custom/kbd/kbd.css";
+import "../public/v1/custom/log-viewer/log-viewer.css";
 import "../public/v1/custom/modal/modal.css";
 import "../public/v1/custom/settings-card/settings-card.css";
 import "../public/v1/custom/spinner/spinner.css";

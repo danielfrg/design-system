@@ -1,0 +1,129 @@
+.ds-log-viewer {
+  --log-warn: light-dark(#b45309, #fbbf24);
+  --log-warn-tint: color-mix(in oklab, var(--log-warn) 10%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.ds-log-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ds-log-toolbar .ds-log-search {
+  flex: 1 1 12rem;
+  min-width: 10rem;
+  max-width: 20rem;
+  height: var(--size-sm);
+}
+
+.ds-log-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.ds-log-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: var(--size-sm);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line-faint);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.ds-log-pill:hover {
+  background: var(--tint);
+}
+
+.ds-log-pill[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--fill);
+  color: var(--on-fill);
+}
+
+.ds-log-count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+.ds-log-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: auto;
+}
+
+.ds-log-note,
+.ds-log-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.ds-log-list {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  overflow-y: auto;
+  border: 1px solid var(--line-faint);
+  border-radius: var(--radius-surface);
+  background: var(--tint);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  line-height: 1.75;
+  list-style: none;
+}
+
+.ds-log-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  padding: 1px var(--space-1);
+  border-radius: var(--radius-row);
+}
+
+.ds-log-row[data-level="error"] {
+  background: var(--danger-tint);
+}
+
+.ds-log-row[data-level="warn"] {
+  background: var(--log-warn-tint);
+}
+
+.ds-log-time {
+  flex: none;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-log-tag {
+  flex: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.ds-log-tag[data-level="error"] {
+  color: var(--danger);
+}
+
+.ds-log-tag[data-level="warn"] {
+  color: var(--log-warn);
+}
+
+.ds-log-text {
+  flex: 1 1 16rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

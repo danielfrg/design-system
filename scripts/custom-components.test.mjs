@@ -29,6 +29,7 @@ const expectedCustom = [
   "confirm-dialog",
   "kbd",
   "settings-card",
+  "log-viewer",
 ];
 
 test("all expected custom components exist with index.ts, stylesheet, gallery registration and demos", () => {

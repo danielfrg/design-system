@@ -189,6 +189,22 @@ export const customPages: CustomPage[] = [
       },
     ],
   },
+  {
+    id: "custom-log-viewer",
+    label: "Log Viewer",
+    description:
+      "A live-polling monospace log viewer with level filters, text search, pause/refresh controls, and copy-to-clipboard.",
+    folder: "public/v1/custom/log-viewer",
+    demos: [
+      {
+        file: "demo",
+        heading: "Overview",
+        intro:
+          "Point `url` at an endpoint returning `{ seq, time, level, text }[]` (defaults to `/api/logs`), or pass static `lines` directly.",
+        caption: "Filter by level or search text, or copy visible lines.",
+      },
+    ],
+  },
 ];
 
 const modules = import.meta.glob<Component>("./custom/*/*.svelte", { import: "default" });
