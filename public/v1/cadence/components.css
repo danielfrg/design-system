@@ -7375,7 +7375,7 @@ ul > li [data-slot="tooltip-trigger"] {
   color: var(--ink);
 }
 
-/* Tactile checkbox feedback: smooth fill/edge transition with a subtle settle bump when checked. */
+/* Tactile checkbox feedback: smooth transitions only (no mount animation on pre-checked items). */
 [data-slot="checkbox"] {
   transition:
     background-color var(--dur-fast) var(--ease-out),
@@ -7391,24 +7391,6 @@ ul > li [data-slot="tooltip-trigger"] {
 [data-slot="checkbox-indicator"][data-unchecked] > svg {
   opacity: 0;
   scale: 0.72;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-slot="checkbox"]:is([data-checked], [data-indeterminate]) {
-    animation: ds-checkbox-pop var(--dur-spring) var(--ease-spring-snappy);
-  }
-}
-
-@keyframes ds-checkbox-pop {
-  0% {
-    scale: 0.86;
-  }
-  45% {
-    scale: 1.09;
-  }
-  100% {
-    scale: 1;
-  }
 }
 
 /* Spring-gliding switch thumb with a subtle lift shadow (no thumb stretch). */

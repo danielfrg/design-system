@@ -1,3 +1,16 @@
+<script module lang="ts">
+  interface Rect {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  }
+
+  // Remembers the last measured geometry per `persistKey` so indicators glide smoothly even
+  // when a router (such as Inertia) remounts the page component on navigation.
+  const persisted = new Map<string, Rect>();
+</script>
+
 <script lang="ts">
   import { untrack } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
@@ -11,6 +24,8 @@
     selector?: string;
     /** Optional key that forces re-measurement when reactive app state changes. */
     key?: unknown;
+    /** Optional persistence key so remounted views animate from the previous active position. */
+    persistKey?: string;
     /** Bar length in pixels when `variant="bar"` (defaults to 18px). */
     barSize?: number;
   }
@@ -20,6 +35,7 @@
     variant = "pill",
     selector = '[aria-current="page"], [data-current], [data-selected], [aria-pressed="true"], [data-active]',
     key,
+    persistKey,
     barSize = 18,
     class: className,
     ...rest
@@ -33,14 +49,11 @@
   let width = $state(0);
   let height = $state(0);
 
-  function measure(instant = false) {
+  function computeRect(): Rect | null {
     const parent = el?.parentElement;
-    if (!parent) return;
+    if (!parent) return null;
     const active = parent.querySelector<HTMLElement>(selector);
-    if (!active) {
-      visible = false;
-      return;
-    }
+    if (!active) return null;
 
     const parentRect = parent.getBoundingClientRect();
     const activeRect = active.getBoundingClientRect();
@@ -51,20 +64,52 @@
 
     if (variant === "bar") {
       if (axis === "y") {
-        y = relY + (activeRect.height - barSize) / 2;
-        height = barSize;
-      } else {
-        x = relX + (activeRect.width - barSize) / 2;
-        width = barSize;
+        return { x: 0, y: relY + (activeRect.height - barSize) / 2, width: 0, height: barSize };
       }
-    } else {
-      x = relX;
-      y = relY;
-      width = activeRect.width;
-      height = activeRect.height;
+      return { x: relX + (activeRect.width - barSize) / 2, y: 0, width: barSize, height: 0 };
+    }
+    return { x: relX, y: relY, width: activeRect.width, height: activeRect.height };
+  }
+
+  function apply(rect: Rect) {
+    x = rect.x;
+    y = rect.y;
+    width = rect.width;
+    height = rect.height;
+  }
+
+  function moved(a: Rect, b: Rect): boolean {
+    return (
+      Math.abs(a.x - b.x) > 0.5 ||
+      Math.abs(a.y - b.y) > 0.5 ||
+      Math.abs(a.width - b.width) > 0.5 ||
+      Math.abs(a.height - b.height) > 0.5
+    );
+  }
+
+  function measure(instant = false, animateFromPersisted = false) {
+    const next = computeRect();
+    if (!next) {
+      visible = false;
+      return;
+    }
+
+    const prev = animateFromPersisted && persistKey ? persisted.get(persistKey) : undefined;
+    if (persistKey) persisted.set(persistKey, next);
+
+    if (prev && moved(prev, next)) {
+      ready = false;
+      apply(prev);
+      visible = true;
+      requestAnimationFrame(() => {
+        ready = true;
+        apply(next);
+      });
+      return;
     }
 
     const wasVisible = untrack(() => visible);
+    apply(next);
     visible = true;
     if (instant || !wasVisible) {
       ready = false;
@@ -85,8 +130,9 @@
     void axis;
     void variant;
     void barSize;
+    void persistKey;
 
-    measure(true);
+    measure(true, true);
 
     let lastW = parent.clientWidth;
     let lastH = parent.clientHeight;
@@ -94,12 +140,12 @@
       if (parent.clientWidth === lastW && parent.clientHeight === lastH) return;
       lastW = parent.clientWidth;
       lastH = parent.clientHeight;
-      measure(true);
+      measure(true, false);
     });
     resize.observe(parent);
 
     const mutation = new MutationObserver(() => {
-      measure(false);
+      measure(false, false);
     });
     mutation.observe(parent, {
       subtree: true,
@@ -125,7 +171,7 @@
   $effect(() => {
     void key;
     if (untrack(() => ready)) {
-      measure(false);
+      measure(false, false);
     }
   });
 
