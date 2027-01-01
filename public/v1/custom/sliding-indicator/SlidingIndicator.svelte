@@ -33,7 +33,7 @@
   let {
     axis = "x",
     variant = "pill",
-    selector = '[aria-current="page"], [data-current], [data-selected], [aria-pressed="true"], [data-active]',
+    selector = '[aria-current="page"], [aria-current="true"], [data-current], [data-selected], [aria-pressed="true"], [data-active]',
     key,
     persistKey,
     barSize = 18,

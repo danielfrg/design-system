@@ -1,7 +1,7 @@
 /*
  * Theme: os. Design tokens for ui-sdk components; load before components.css.
- * Cobalt Slate surfaces in dark mode paired with mineral alabaster in light mode,
- * a cobalt blue primary for fills, focus and selection, crisp slate borders,
+ * Deep Oceanic Navy surfaces in dark mode paired with glacial alabaster in light mode,
+ * a nautical sapphire blue primary for fills, focus and selection, crisp slate-blue borders,
  * 7px control / 9px surface corners, and a floating-panel surface token (--panel).
  * Light and dark come from light-dark(): set color-scheme (or data-color-scheme) on <html>.
  * Hand-written: edit this file, then run scripts/build-design-css.mjs.
@@ -10,32 +10,34 @@
 :root,
 [data-color-scheme] {
   /* Text and surfaces */
-  --ink: light-dark(#111622, #eff3fa);
-  --paper: light-dark(#f2f4f8, #090b0f);
-  --panel: light-dark(#ffffff, #101319);
-  --surface-1: light-dark(#ffffff, #141820);
-  --surface-2: light-dark(#f7f9fc, #171b23);
-  --surface-3: light-dark(#ffffff, #1e2430);
-  --tint: light-dark(#e7edf6, #1f2635);
-  --muted: light-dark(#5a657b, #8691a8);
-  --line: light-dark(#cdd5e3, #2e384d);
-  --line-faint: light-dark(#e2e7f0, #212836);
-  --line-disabled: light-dark(#cdd5e3, #3a455c);
+  --ink: light-dark(#162847, #eef2f9);
+  --paper: light-dark(#f1f4f8, #0b0f18);
+  --panel: light-dark(#ffffff, #101624);
+  --surface-1: light-dark(#ffffff, #131b2b);
+  --surface-2: light-dark(#f7f9fc, #172135);
+  --surface-3: light-dark(#ffffff, #1d2940);
+  --tint: light-dark(#e5edf5, #1d2a42);
+  --nav-hover: color-mix(in oklab, var(--tint) 65%, transparent);
+  --nav-active: light-dark(#dae3f2, #1f2b42);
+  --muted: light-dark(#526580, #8f9fb8);
+  --line: light-dark(#cbd5e4, #293852);
+  --line-faint: light-dark(#e1e8f2, #1d2940);
+  --line-disabled: light-dark(#cbd5e4, #344666);
   --danger: light-dark(#c8321f, #f27c75);
   --danger-tint: color-mix(in oklab, var(--danger) 11%, var(--surface-2));
-  --backdrop: light-dark(rgb(17 22 34 / 0.3), rgb(3 5 9 / 0.72));
+  --backdrop: light-dark(rgb(16 32 64 / 0.28), rgb(4 7 15 / 0.72));
 
   /* Primary: solid buttons, checked and selected parts, focus */
-  --accent: light-dark(#2563eb, #5b9cf6);
+  --accent: light-dark(#254e99, #7daeff);
   --accent-soft: color-mix(in oklab, var(--accent) 14%, transparent);
   --halo: color-mix(in oklab, var(--accent) 28%, transparent);
-  --fill: light-dark(#2563eb, #3b82f6);
-  --fill-hover: light-dark(#1d4ed8, #5b9cf6);
+  --fill: light-dark(#254e99, #2b5cb8);
+  --fill-hover: light-dark(#1c3f80, #3b6fd1);
   --on-fill: #ffffff;
   --edge: var(--line);
-  --edge-hover: light-dark(#9eabc2, #455470);
+  --edge-hover: light-dark(#98abc6, #3d5175);
   --edge-active: var(--accent);
-  --link: light-dark(#1d56c4, #7db5f5);
+  --link: light-dark(#1e4b94, #8eb9ff);
 
   /* Elevation */
   --shadow-drop: 0 1px 2px light-dark(rgb(17 22 34 / 0.05), rgb(0 0 0 / 0.35));

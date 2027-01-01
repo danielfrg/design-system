@@ -63,11 +63,11 @@ custom = ["theme-toggle"]
 [apps.downloader]
 path = "../downloader"
 dest = "web/src/design-system"
-theme = "cadence"
-custom = ["log-viewer", "settings-card", "status-badge", "table", "theme-toggle"]
+theme = "os"
+custom = ["log-viewer", "settings-card", "sliding-indicator", "status-badge", "table", "theme-toggle"]
 
 [apps.files]
 path = "../files"
 dest = "web/src/design-system"
-theme = "cadence"
-custom = ["log-viewer", "theme-toggle"]
+theme = "os"
+custom = ["log-viewer", "sliding-indicator", "theme-toggle"]
